@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Account Deletion - ZipMate</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #AE5FFF 0%, #8B46E5 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: #AE5FFF;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .warning-box {
+            background: #FFF3E0;
+            border-left: 4px solid #FF9800;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        
+        .warning-box h3 {
+            color: #E65100;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+        
+        .warning-box ul {
+            color: #666;
+            font-size: 14px;
+            margin-left: 20px;
+            line-height: 1.8;
+        }
+        
+        .warning-box li {
+            margin-bottom: 4px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #E0E0E0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #AE5FFF;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #AE5FFF 0%, #8B46E5 100%);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(174, 95, 255, 0.4);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        .info-box {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 16px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        .info-box p {
+            color: #1565C0;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        
+        .success-message {
+            display: none;
+            background: #E8F5E9;
+            border-left: 4px solid #4CAF50;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .success-message.show {
+            display: block;
+        }
+        
+        .success-message h3 {
+            color: #2E7D32;
+            margin-bottom: 8px;
+        }
+        
+        .success-message p {
+            color: #388E3C;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 24px;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🗑️ Request Account Deletion</h1>
+            <p>We're sorry to see you go. Please fill out the form below to request deletion of your account and all associated data.</p>
+        </div>
+        
+        <div class="warning-box">
+            <h3>⚠️ What happens when you delete your account?</h3>
+            <ul>
+                <li>All your profile information will be permanently deleted</li>
+                <li>All your photos and messages will be removed</li>
+                <li>All matches and connections will be deleted</li>
+                <li><strong>This action cannot be undone</strong></li>
+            </ul>
+        </div>
+        
+        <form id="deletionForm" onsubmit="handleSubmit(event)">
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="email" 
+                    required 
+                    placeholder="your.email@example.com"
+                >
+            </div>
+            
+            <div class="form-group">
+                <label for="reason">Reason for Deletion (Optional)</label>
+                <textarea 
+                    id="reason" 
+                    name="reason" 
+                    placeholder="Help us improve by sharing why you're leaving..."
+                ></textarea>
+            </div>
+            
+            <button type="submit" class="submit-btn">Submit Deletion Request</button>
+        </form>
+        
+        <div class="info-box">
+            <p><strong>Note:</strong> We will process your deletion request within 30 days as required by applicable data protection laws. You will receive a confirmation email once your account has been deleted.</p>
+        </div>
+        
+        <div id="successMessage" class="success-message">
+            <h3>✅ Request Submitted Successfully!</h3>
+            <p>We have received your account deletion request. You will receive a confirmation email shortly. Your account will be deleted within 30 days.</p>
+        </div>
+    </div>
+    
+    <script>
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            const form = event.target;
+            const formData = new FormData(form);
+            const email = formData.get('email');
+            const reason = formData.get('reason');
+            
+            // Create mailto link as fallback
+            const subject = encodeURIComponent('Account Deletion Request - ZipMate');
+            const body = encodeURIComponent(
+                `I would like to request deletion of my account and all associated data.\n\n` +
+                `Email: ${email}\n` +
+                (reason ? `Reason: ${reason}\n` : '') +
+                `\nPlease process this request within 30 days as required by data protection regulations.`
+            );
+            
+            // Try to send email
+            const mailtoLink = `mailto:support@zipmate.app?subject=${subject}&body=${body}`;
+            window.location.href = mailtoLink;
+            
+            // Show success message
+            document.getElementById('successMessage').classList.add('show');
+            form.style.display = 'none';
+            
+            // Scroll to success message
+            document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth' });
+            
+            // Optional: You can also send to a backend API here
+            // fetch('YOUR_API_ENDPOINT', {
+            //     method: 'POST',
+            //     headers: { 'Content-Type': 'application/json' },
+            //     body: JSON.stringify({ email, reason })
+            // });
+        }
+    </script>
+</body>
+</html>
+
